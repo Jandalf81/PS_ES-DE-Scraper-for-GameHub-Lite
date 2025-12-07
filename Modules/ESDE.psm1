@@ -97,6 +97,10 @@ Class GameLIST {
     static [GameLIST] readFromFile([string]$File) {
         [GameLIST]$retObj = [GameLIST]::new()
 
+        # ! ATTENTION !
+        # gamelist.xml from ES-DE does sometimes contain TWO root elements. That is not valid and PS refuses to read those files directly as XML
+        # That's why it is read as a text file first. Then, each root element is extracted from that.
+
         # Read the file as a single item
         $content = Get-Content -Path "$($File)" -Raw
 
